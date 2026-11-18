@@ -1,8 +1,8 @@
 extends CharacterBody2D
 
-@export var player_speed: float = 200
-@export var player_friction: float = 2000
-@export var player_accel: float = 4000
+@export var player_speed: float = 100
+@export var player_friction: float = 800
+@export var player_accel: float = 500
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
