@@ -4,6 +4,8 @@ extends CharacterBody2D
 @export var player_friction: float = 800
 @export var player_accel: float = 500
 
+@onready var anim = $AnimatedSprite2D
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
@@ -19,4 +21,12 @@ func _process(_delta: float) -> void:
 		velocity.y = move_toward(velocity.y, mov_vec.y * player_speed, player_accel * _delta)
 	else:
 		velocity.y = move_toward(velocity.y, 0, player_friction * _delta)
+	if velocity.y > 0:
+		anim.play("down")
+	elif velocity.y < 0:
+		anim.play("up")
+	elif velocity.x < 0:
+		anim.play("left")
+	elif velocity.x > 0:
+		anim.play("right")
 	move_and_slide()
