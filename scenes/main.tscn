@@ -1,7 +1,29 @@
-[gd_scene format=3 uid="uid://d162f4pwbxq1j"]
+[gd_scene format=4 uid="uid://d162f4pwbxq1j"]
 
 [ext_resource type="PackedScene" uid="uid://c6cl33ywhna6r" path="res://scenes/player.tscn" id="1_o5qli"]
+[ext_resource type="Texture2D" uid="uid://xktaleoet3e2" path="res://assets/test-tilemap.png" id="1_sugp2"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jyhfs"]
+texture = ExtResource("1_sugp2")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+1:0/0 = 0
+3:0/0 = 0
+2:0/0 = 0
+4:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_pe36x"]
+sources/2 = SubResource("TileSetAtlasSource_jyhfs")
 
 [node name="main" type="Node2D" unique_id=1916628086]
 
+[node name="Tilemap" type="TileMapLayer" parent="." unique_id=1033464251]
+tile_map_data = PackedByteArray("AAD6//3/AgAAAAAAAAACAPz/AgAAAAAAAAAEAP//AgAAAAAAAAD+/wAAAgAAAAAAAAAHAAIAAgAAAAAAAAAJAPj/AgAAAAAAAAD9//j/AgAAAAAAAAD7/wIAAgAAAAAAAAD8/wIAAgAAAAAAAAD8/wcAAgAAAAAAAAAHAAYAAgAAAAAAAAAOAP7/AgAAAAAAAADx////AgAAAAAAAAD2/wcAAgACAAAAAAD0////AgACAAAAAAACAAcAAgACAAAAAAAGAP//AgACAAAAAAANAAQAAgACAAAAAAAIAPr/AgACAAAAAAD2//b/AgACAAAAAAALAPP/AgACAAAAAAAAAPb/AgACAAAAAAAOAAMAAgABAAAAAAAOAPf/AgACAAAAAAD3//b/AgACAAAAAADv//r/AgACAAAAAAAAAAQAAgACAAAAAAAAAPT/AgABAAAAAAD3//v/AgADAAAAAAAFAP7/AgADAAAAAAAFAPX/AgADAAAAAAANAP//AgADAAAAAAAJAAcAAgADAAAAAAAOAAsAAgADAAAAAAAFAAgAAgADAAAAAADv/wYAAgADAAAAAAD4/wQAAgADAAAAAAD+/wwAAgADAAAAAAAGAPr/AgADAAAAAAD1//f/AgADAAAAAAAOAPn/AgADAAAAAAD0/wkAAgABAAAAAAD0//v/AgABAAAAAAD9/wAAAgABAAAAAAALAAYAAgABAAAAAAD6//r/AgABAAAAAAACAP3/AgABAAAAAAANAPr/AgABAAAAAAAAAAIAAgABAAAAAAAGAPP/AgABAAAAAAABAAcAAgAEAAAAAAAMAAAAAgAEAAAAAAAEAAEAAgAEAAAAAAANAAsAAgAEAAAAAADz//v/AgAEAAAAAAD0/wUAAgAEAAAAAAD5////AgAEAAAAAAADAPr/AgAEAAAAAAD+//j/AgAEAAAAAAD+//z/AgAEAAAAAAD2//P/AgAEAAAAAAAJAPn/AgAEAAAAAAAQAPP/AgAEAAAAAADv/wsAAgAEAAAAAAA=")
+tile_set = SubResource("TileSet_pe36x")
+
 [node name="Player" parent="." unique_id=1492779186 instance=ExtResource("1_o5qli")]
+
+[node name="PCamera" type="Camera2D" parent="Player" unique_id=1851089273]
+zoom = Vector2(1.5, 1.5)
+position_smoothing_enabled = true
+position_smoothing_speed = 12.0

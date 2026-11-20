@@ -21,14 +21,15 @@ func _process(delta: float) -> void:
 		velocity.y = move_toward(velocity.y, mov_vec.y * player_speed, player_accel * delta)
 	else:
 		velocity.y = move_toward(velocity.y, 0, player_friction * delta)
+	
 	if velocity.y > 0:
 		anim.play("down")
 	elif velocity.y < 0:
 		anim.play("up")
-	elif velocity.x < 0:
-		anim.play("left")
 	elif velocity.x > 0:
 		anim.play("right")
+	elif velocity.x < 0:
+		anim.play("left")
 	else:
 		anim.stop()
 	move_and_slide()
