@@ -25,5 +25,5 @@ tile_set = SubResource("TileSet_pe36x")
 
 [node name="PCamera" type="Camera2D" parent="Player" unique_id=1851089273]
 zoom = Vector2(1.5, 1.5)
-position_smoothing_enabled = true
-position_smoothing_speed = 12.0
+process_callback = 0
+limit_enabled = false
