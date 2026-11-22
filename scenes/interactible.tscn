@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://dmcv6bvlkqcad"]
+
+[ext_resource type="Script" uid="uid://s7nobmgnqjkd" path="res://scripts/interactible.gd" id="1_1vjfl"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5c0fr"]
+radius = 30.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_sugp2"]
+
+[node name="Interactible" type="Node2D" unique_id=1218347555]
+script = ExtResource("1_1vjfl")
+
+[node name="PlayerDetector" type="Area2D" parent="." unique_id=542760915]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerDetector" unique_id=362669906]
+shape = SubResource("CircleShape2D_5c0fr")
+
+[node name="PhysicalCollider" type="StaticBody2D" parent="." unique_id=1616702356]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PhysicalCollider" unique_id=668774332]
+shape = SubResource("CircleShape2D_sugp2")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=942603579]
+
+[node name="Tooltip" type="Label" parent="AnimatedSprite2D" unique_id=459937452]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -28.5
+offset_top = -23.0
+offset_right = 28.5
+grow_horizontal = 2
+grow_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -10)
+text = "SPACE"
+horizontal_alignment = 1

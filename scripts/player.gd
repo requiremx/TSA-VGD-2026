@@ -11,8 +11,8 @@ extends CharacterBody2D
 func _ready() -> void:
 	pass # Replace with function body.
 
-# physics process works better with a lot of stuff
-func _physics_process(delta: float) -> void:
+# currently using process (should we change this later?)
+func _process(delta: float) -> void:
 	# Get movement vector based on input, apply to movement
 	var mov_vec: Vector2 = Input.get_vector("left", "right", "up", "down")
 
