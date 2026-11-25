@@ -14,7 +14,10 @@ func _ready() -> void:
 # currently using process (should we change this later?)
 func _process(delta: float) -> void:
 	# Get movement vector based on input, apply to movement
-	var mov_vec: Vector2 = Input.get_vector("left", "right", "up", "down")
+	var mov_vec := Vector2(0,0)
+	# input will only be accepted if dialogue isn't happening
+	if !Global.dialogue_on:
+		mov_vec = Input.get_vector("left", "right", "up", "down")
 
 	if mov_vec.length() != 0:
 		velocity = velocity.move_toward(mov_vec * player_speed, player_accel * delta)

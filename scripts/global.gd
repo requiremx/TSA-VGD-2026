@@ -6,4 +6,7 @@ extends Node
 # 1: physical collision for environment
 # 2: player exclusive, should only be read by things that aren't the player
 
-signal display_text
+@warning_ignore("unused_signal")
+signal create_dialogue(text)
+# when dialogue is used, player input is halted and other dialogue reqs are suppressed
+var dialogue_on = false

@@ -45,20 +45,23 @@ tile_set = SubResource("TileSet_pe36x")
 
 [node name="Interactible" parent="CurrentMap" unique_id=1218347555 instance=ExtResource("3_sugp2")]
 detection_shape = SubResource("CircleShape2D_sugp2")
-collision_enabled = null
 collision_shape = SubResource("CircleShape2D_o6xl0")
+interaction_command = "ui_space"
 
-[node name="Dialogue" type="Control" parent="." unique_id=556442302]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=774335344]
+
+[node name="Dialogue" type="Control" parent="CanvasLayer" unique_id=556442302]
 custom_minimum_size = Vector2(0, 128)
-layout_mode = 1
+layout_mode = 3
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = -128.0
 grow_horizontal = 2
 grow_vertical = 0
 
-[node name="MarginContainer" type="MarginContainer" parent="Dialogue" unique_id=486935102]
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Dialogue" unique_id=486935102]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -70,10 +73,10 @@ theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 5
 
-[node name="Panel" type="Panel" parent="Dialogue/MarginContainer" unique_id=1519584089]
+[node name="Panel" type="Panel" parent="CanvasLayer/Dialogue/MarginContainer" unique_id=1519584089]
 layout_mode = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="Dialogue/MarginContainer/Panel" unique_id=580154617]
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Dialogue/MarginContainer/Panel" unique_id=580154617]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -85,6 +88,9 @@ theme_override_constants/margin_top = 15
 theme_override_constants/margin_right = 15
 theme_override_constants/margin_bottom = 15
 
-[node name="RichTextLabel" type="RichTextLabel" parent="Dialogue/MarginContainer/Panel/MarginContainer" unique_id=388511696]
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/Dialogue/MarginContainer/Panel/MarginContainer" unique_id=388511696]
 layout_mode = 2
 text = "asdfasdfasdfasdfasdfasdfasdfasdfasdf"
+
+[node name="Timer" type="Timer" parent="CanvasLayer/Dialogue/MarginContainer/Panel/MarginContainer/RichTextLabel" unique_id=862053139]
+wait_time = 0.1

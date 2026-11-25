@@ -40,14 +40,18 @@ extends Node2D
 ## The animation set that the interactible uses. 
 @export var animation : SpriteFrames
 
+var is_player_detected := true
+
 # show & hide tooltip when entering and stuff
 func _player_entered(_body: Node2D) -> void:
 	tooltip.visible = true
+	is_player_detected = true
 
 func _player_exited(_body: Node2D) -> void:
 	tooltip.visible = false
+	is_player_detected = false
 	
 # actually executes stuff/dialogue when interacted with
 func _unhandled_key_input(event) -> void:
-	if event.is_action("interact"):
-		
+	if event.is_action("interact") and is_player_detected and !Global.dialogue_on:
+		Global.create_dialogue.emit(dialogue_text)
