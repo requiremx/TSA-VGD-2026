@@ -1,5 +1,6 @@
 [gd_scene format=4 uid="uid://d162f4pwbxq1j"]
 
+[ext_resource type="Script" uid="uid://c5kqg77ldo4xr" path="res://scripts/main.gd" id="1_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://c6cl33ywhna6r" path="res://scenes/player.tscn" id="1_o5qli"]
 [ext_resource type="Texture2D" uid="uid://xktaleoet3e2" path="res://assets/test-tilemap.png" id="1_sugp2"]
 [ext_resource type="PackedScene" uid="uid://dmcv6bvlkqcad" path="res://scenes/interactible.tscn" id="3_sugp2"]
@@ -23,7 +24,12 @@ radius = 60.0
 
 [node name="main" type="Control" unique_id=1838760345]
 layout_mode = 3
-anchors_preset = 0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_jyhfs")
 
 [node name="Player" parent="." unique_id=1492779186 instance=ExtResource("1_o5qli")]
 z_index = 1
@@ -39,5 +45,46 @@ tile_set = SubResource("TileSet_pe36x")
 
 [node name="Interactible" parent="CurrentMap" unique_id=1218347555 instance=ExtResource("3_sugp2")]
 detection_shape = SubResource("CircleShape2D_sugp2")
-collision_enabled = false
+collision_enabled = null
 collision_shape = SubResource("CircleShape2D_o6xl0")
+
+[node name="Dialogue" type="Control" parent="." unique_id=556442302]
+custom_minimum_size = Vector2(0, 128)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="Dialogue" unique_id=486935102]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="Panel" type="Panel" parent="Dialogue/MarginContainer" unique_id=1519584089]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Dialogue/MarginContainer/Panel" unique_id=580154617]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Dialogue/MarginContainer/Panel/MarginContainer" unique_id=388511696]
+layout_mode = 2
+text = "asdfasdfasdfasdfasdfasdfasdfasdfasdf"

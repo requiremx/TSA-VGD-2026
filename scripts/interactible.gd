@@ -11,7 +11,10 @@ extends Node2D
 @onready var tooltip = $AnimatedSprite2D/Tooltip
 
 # great wall of exports
-@export var function : Callable # actual function to be called
+## If checked, interacting will trigger a dialogue sequence. 
+@export var dialogue : bool = true
+## The text to be displayed
+@export_multiline var dialogue_text : String = "Wow, an object!"
 ## The shape used for the player detection & activation range
 @export var detection_shape : Shape2D:
 	set(new_shape):
@@ -31,8 +34,20 @@ extends Node2D
 		get_node("PhysicalCollider/CollisionShape2D").shape = new_shape
 
 ## The string name of the input that activates the interactible
-@export var interaction_command : String = "ui_space" # MUST be the name of an existing command! This baby performs ZERO checks!!!
+@export_custom(PROPERTY_HINT_INPUT_NAME, "show_builtin") var interaction_command = "interact" # thanks godot export docs
 ## The tooltip that appears when the player enters the activation area, providing a button hint. 
 @export var tooltip_text : String = "SPACE"
+## The animation set that the interactible uses. 
+@export var animation : SpriteFrames
 
 # show & hide tooltip when entering and stuff
+func _player_entered(_body: Node2D) -> void:
+	tooltip.visible = true
+
+func _player_exited(_body: Node2D) -> void:
+	tooltip.visible = false
+	
+# actually executes stuff/dialogue when interacted with
+func _unhandled_key_input(event) -> void:
+	if event.is_action("interact"):
+		
