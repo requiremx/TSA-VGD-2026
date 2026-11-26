@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://c6cl33ywhna6r" path="res://scenes/player.tscn" id="1_o5qli"]
 [ext_resource type="Texture2D" uid="uid://xktaleoet3e2" path="res://assets/test-tilemap.png" id="1_sugp2"]
 [ext_resource type="PackedScene" uid="uid://dmcv6bvlkqcad" path="res://scenes/interactible.tscn" id="3_sugp2"]
+[ext_resource type="SpriteFrames" uid="uid://cppv765dgo4yk" path="res://assets/computerinteractible.tres" id="5_o6xl0"]
 [ext_resource type="ArrayMesh" uid="uid://df6fq3rtj0iqu" path="res://assets/bweh.obj" id="5_tbgi4"]
 [ext_resource type="Texture2D" uid="uid://c8d2k60a87bd8" path="res://assets/bweh.jpg" id="6_tefeu"]
 
@@ -57,10 +58,12 @@ tile_map_data = PackedByteArray("AAD6//3/AgAAAAAAAAACAPz/AgAAAAAAAAAEAP//AgAAAAA
 tile_set = SubResource("TileSet_pe36x")
 
 [node name="Interactible" parent="CurrentMap" unique_id=1218347555 instance=ExtResource("3_sugp2")]
+position = Vector2(0, -400)
 dialogue_text = "krsi detaroo"
 detection_shape = SubResource("CircleShape2D_sugp2")
 collision_shape = SubResource("CircleShape2D_o6xl0")
 interaction_command = "ui_space"
+animation = ExtResource("5_o6xl0")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=774335344]
 

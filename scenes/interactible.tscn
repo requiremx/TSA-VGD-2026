@@ -23,8 +23,10 @@ shape = SubResource("CircleShape2D_5c0fr")
 shape = SubResource("CircleShape2D_sugp2")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=942603579]
+scale = Vector2(2, 2)
 
-[node name="Tooltip" type="Label" parent="AnimatedSprite2D" unique_id=459937452]
+[node name="Tooltip" type="Label" parent="." unique_id=459937452]
+visible = false
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
@@ -37,6 +39,7 @@ grow_horizontal = 2
 grow_vertical = 0
 offset_transform_enabled = true
 offset_transform_position = Vector2(0, -10)
+offset_transform_visual_only = false
 text = "SPACE"
 horizontal_alignment = 1
 

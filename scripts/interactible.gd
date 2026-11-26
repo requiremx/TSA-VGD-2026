@@ -8,7 +8,7 @@ extends Node2D
 @onready var player_detection_area = $PlayerDetector
 @onready var physical_collider = $PhysicalCollider
 @onready var sprite = $AnimatedSprite2D
-@onready var tooltip = $AnimatedSprite2D/Tooltip
+@onready var tooltip = $Tooltip
 
 # great wall of exports
 ## If checked, interacting will trigger a dialogue sequence. 
@@ -47,7 +47,7 @@ extends Node2D
 ## If no active anim, defaults to inrange, if no inrange defaults to default
 @export var animation : SpriteFrames:
 	set(new_anim_res):
-		sprite.sprite_frames = new_anim_res
+		$AnimatedSprite2D.sprite_frames = new_anim_res
 		animation = new_anim_res
 
 var is_player_detected := true
@@ -57,13 +57,29 @@ var is_player_detected := true
 func _player_entered(_body: Node2D) -> void:
 	tooltip.visible = true
 	is_player_detected = true
+	if "inrange" in sprite.sprite_frames.get_animation_names():
+		sprite.play("inrange")
+	else:
+		sprite.play("default")
 
 func _player_exited(_body: Node2D) -> void:
 	tooltip.visible = false
 	is_player_detected = false
+	sprite.play("default")
 	
 # actually executes stuff/dialogue when interacted with
 func _unhandled_key_input(event) -> void:
 	if event.is_action_pressed("interact") and is_player_detected and !Global.dialogue_on:
-		print("HANDLED NOW")
 		Global.create_dialogue.emit(dialogue_text)
+		# currently just a checker every time for now
+		if "active" in sprite.sprite_frames.get_animation_names():
+			sprite.play("active")
+		elif "inrange" in sprite.sprite_frames.get_animation_names():
+			sprite.play("inrange")
+		else:
+			sprite.play("default")
+			
+func _ready():
+	# make sure it's correct
+	assert(detection_shape and animation, "You're missing either a detection shape or an animation for this interactible!")
+		
