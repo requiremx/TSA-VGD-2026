@@ -1,0 +1,23 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://cppv765dgo4yk"]
+
+[ext_resource type="Texture2D" uid="uid://8kwxkipywwt" path="res://assets/littlebabycomputer.png" id="1_vrmod"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xfklf"]
+atlas = ExtResource("1_vrmod")
+region = Rect2(0, 0, 16, 16)
+
+[resource]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"anim",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xfklf")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]

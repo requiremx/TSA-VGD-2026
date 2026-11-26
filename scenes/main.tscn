@@ -4,6 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://c6cl33ywhna6r" path="res://scenes/player.tscn" id="1_o5qli"]
 [ext_resource type="Texture2D" uid="uid://xktaleoet3e2" path="res://assets/test-tilemap.png" id="1_sugp2"]
 [ext_resource type="PackedScene" uid="uid://dmcv6bvlkqcad" path="res://scenes/interactible.tscn" id="3_sugp2"]
+[ext_resource type="ArrayMesh" uid="uid://df6fq3rtj0iqu" path="res://assets/bweh.obj" id="5_tbgi4"]
+[ext_resource type="Texture2D" uid="uid://c8d2k60a87bd8" path="res://assets/bweh.jpg" id="6_tefeu"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jyhfs"]
 texture = ExtResource("1_sugp2")
@@ -21,6 +23,17 @@ sources/2 = SubResource("TileSetAtlasSource_jyhfs")
 radius = 60.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_o6xl0"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_tefeu"]
+font_size = 12
+font_color = Color(1, 1, 1, 0.3882353)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cdo2x"]
+shading_mode = 0
+albedo_texture = ExtResource("6_tefeu")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_5c0fr"]
+viewport_path = NodePath("SubViewport")
 
 [node name="main" type="Control" unique_id=1838760345]
 layout_mode = 3
@@ -44,6 +57,7 @@ tile_map_data = PackedByteArray("AAD6//3/AgAAAAAAAAACAPz/AgAAAAAAAAAEAP//AgAAAAA
 tile_set = SubResource("TileSet_pe36x")
 
 [node name="Interactible" parent="CurrentMap" unique_id=1218347555 instance=ExtResource("3_sugp2")]
+dialogue_text = "krsi detaroo"
 detection_shape = SubResource("CircleShape2D_sugp2")
 collision_shape = SubResource("CircleShape2D_o6xl0")
 interaction_command = "ui_space"
@@ -51,6 +65,7 @@ interaction_command = "ui_space"
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=774335344]
 
 [node name="Dialogue" type="Control" parent="CanvasLayer" unique_id=556442302]
+visible = false
 custom_minimum_size = Vector2(0, 128)
 layout_mode = 3
 anchors_preset = 12
@@ -90,7 +105,31 @@ theme_override_constants/margin_bottom = 15
 
 [node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/Dialogue/MarginContainer/Panel/MarginContainer" unique_id=388511696]
 layout_mode = 2
-text = "asdfasdfasdfasdfasdfasdfasdfasdfasdf"
 
 [node name="Timer" type="Timer" parent="CanvasLayer/Dialogue/MarginContainer/Panel/MarginContainer/RichTextLabel" unique_id=862053139]
-wait_time = 0.1
+wait_time = 0.05
+
+[node name="Label" type="Label" parent="CanvasLayer/Dialogue/MarginContainer/Panel/MarginContainer" unique_id=745962]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+text = "SPACE to continue"
+label_settings = SubResource("LabelSettings_tefeu")
+horizontal_alignment = 2
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=1391047001]
+size = Vector2i(640, 480)
+
+[node name="Camera3D" type="Camera3D" parent="SubViewport" unique_id=1272152808]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1087204329]
+mesh = ExtResource("5_tbgi4")
+surface_material_override/0 = SubResource("StandardMaterial3D_cdo2x")
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=144660907]
+layer = -999
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer2" unique_id=847289000]
+z_index = -999
+texture = SubResource("ViewportTexture_5c0fr")
+centered = false

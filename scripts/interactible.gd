@@ -13,8 +13,10 @@ extends Node2D
 # great wall of exports
 ## If checked, interacting will trigger a dialogue sequence. 
 @export var dialogue : bool = true
+
 ## The text to be displayed
 @export_multiline var dialogue_text : String = "Wow, an object!"
+
 ## The shape used for the player detection & activation range
 @export var detection_shape : Shape2D:
 	set(new_shape):
@@ -35,14 +37,23 @@ extends Node2D
 
 ## The string name of the input that activates the interactible
 @export_custom(PROPERTY_HINT_INPUT_NAME, "show_builtin") var interaction_command = "interact" # thanks godot export docs
+
 ## The tooltip that appears when the player enters the activation area, providing a button hint. 
 @export var tooltip_text : String = "SPACE"
-## The animation set that the interactible uses. 
-@export var animation : SpriteFrames
+
+## The animation set that the interactible uses.[br]
+## Animation must have a "default" anim for inactivity. [br]
+## Optional: an "active" anim or an "inrange" anim. [br]
+## If no active anim, defaults to inrange, if no inrange defaults to default
+@export var animation : SpriteFrames:
+	set(new_anim_res):
+		sprite.sprite_frames = new_anim_res
+		animation = new_anim_res
 
 var is_player_detected := true
 
-# show & hide tooltip when entering and stuff
+# turn on tooltip, switch animation, toggle status
+# event driven for less lagggggggg
 func _player_entered(_body: Node2D) -> void:
 	tooltip.visible = true
 	is_player_detected = true
@@ -53,5 +64,6 @@ func _player_exited(_body: Node2D) -> void:
 	
 # actually executes stuff/dialogue when interacted with
 func _unhandled_key_input(event) -> void:
-	if event.is_action("interact") and is_player_detected and !Global.dialogue_on:
+	if event.is_action_pressed("interact") and is_player_detected and !Global.dialogue_on:
+		print("HANDLED NOW")
 		Global.create_dialogue.emit(dialogue_text)
