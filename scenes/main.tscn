@@ -59,10 +59,10 @@ tile_set = SubResource("TileSet_pe36x")
 
 [node name="Interactible" parent="CurrentMap" unique_id=1218347555 instance=ExtResource("3_sugp2")]
 position = Vector2(0, -400)
-dialogue_text = "krsi detaroo"
 detection_shape = SubResource("CircleShape2D_sugp2")
 collision_shape = SubResource("CircleShape2D_o6xl0")
 interaction_command = "ui_space"
+dialogue_text = "krsi detaroo"
 animation = ExtResource("5_o6xl0")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=774335344]

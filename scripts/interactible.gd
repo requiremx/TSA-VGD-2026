@@ -11,12 +11,6 @@ extends Node2D
 @onready var tooltip = $Tooltip
 
 # great wall of exports
-## If checked, interacting will trigger a dialogue sequence. 
-@export var dialogue : bool = true
-
-## The text to be displayed
-@export_multiline var dialogue_text : String = "Wow, an object!"
-
 ## The shape used for the player detection & activation range
 @export var detection_shape : Shape2D:
 	set(new_shape):
@@ -34,13 +28,35 @@ extends Node2D
 	set(new_shape):
 		collision_shape = new_shape
 		get_node("PhysicalCollider/CollisionShape2D").shape = new_shape
-
+		
 ## The string name of the input that activates the interactible
 @export_custom(PROPERTY_HINT_INPUT_NAME, "show_builtin") var interaction_command = "interact" # thanks godot export docs
 
-## The tooltip that appears when the player enters the activation area, providing a button hint. 
-@export var tooltip_text : String = "SPACE"
+@export_group("Dialogue")
+## If checked, interacting will trigger a dialogue sequence. 
+@export var dialogue : bool = true
 
+## The text to be displayed
+@export_multiline var dialogue_text : String = "Wow, an object!"
+
+@export_group("Called methods")
+@export var method_target : Node = self
+@export var method_name : Array[String] = []
+@export var method_args : Dictionary[String, Array]
+
+@export_group("Tooltip")
+## The tooltip that appears when the player enters the activation area, providing a button hint. 
+@export var tooltip_text : String = "SPACE":
+	set(newtext):
+		tooltip.text = newtext
+		tooltip_text = newtext # kinda redundant ik
+## Position of the tooltip relative to the origin of the interactible
+@export var tooltip_position : Vector2 = Vector2.ZERO:
+	set(new_pos):
+		tooltip.offset_transform_position = new_pos
+		tooltip_position = new_pos
+
+@export_group("")
 ## The animation set that the interactible uses.[br]
 ## Animation must have a "default" anim for inactivity. [br]
 ## Optional: an "active" anim or an "inrange" anim. [br]
@@ -69,15 +85,22 @@ func _player_exited(_body: Node2D) -> void:
 	
 # actually executes stuff/dialogue when interacted with
 func _unhandled_key_input(event) -> void:
-	if event.is_action_pressed("interact") and is_player_detected and !Global.dialogue_on:
-		Global.create_dialogue.emit(dialogue_text)
-		# currently just a checker every time for now
-		if "active" in sprite.sprite_frames.get_animation_names():
-			sprite.play("active")
-		elif "inrange" in sprite.sprite_frames.get_animation_names():
-			sprite.play("inrange")
-		else:
-			sprite.play("default")
+	# currently a separate dialogue handler
+	if event.is_action_pressed("interact") and is_player_detected:
+		if !Global.dialogue_on:
+			Global.create_dialogue.emit(dialogue_text)
+			# currently just a checker every time for now
+			if "active" in sprite.sprite_frames.get_animation_names():
+				sprite.play("active")
+			elif "inrange" in sprite.sprite_frames.get_animation_names():
+				sprite.play("inrange")
+			else:
+				sprite.play("default")
+				
+		# regular functions
+		# callv used so that an array can be dropped in, but callv can't be deferred uuhhhhh
+		for method in method_name:
+			method_target.callv(method, method_args[method])
 			
 func _ready():
 	# make sure it's correct
