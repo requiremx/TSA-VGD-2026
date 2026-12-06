@@ -1,45 +1,45 @@
 extends Control
 
-@onready var dialoguetext = $CanvasLayer/Dialogue/MarginContainer/Panel/MarginContainer/RichTextLabel
-@onready var continuelabel = $CanvasLayer/Dialogue/MarginContainer/Panel/MarginContainer/Label
+var loaded_maps : Array[Node] = []
+var current_map : Node
 
-# very simple for now
-func display_text(text):
-	# hide text, add text, then slowly show w/ visibletext thing
-	dialoguetext.visible_characters = 0
-	dialoguetext.text = text
-	$CanvasLayer/Dialogue.visible = true
-	continuelabel.visible = false
+# Map loading 
+func start_map(map_path: String):
+	# This is only used when loading from blank/clearing out a LOT of memory
+	var map = load(map_path) # has to be thread-blocking
+	var map_node = await map.instantiate()
+	# switch map assumes node is in tree, doesn't have to be but it's good prac
+	add_child(map_node)
+	switch_map(map_node)
 	
-	# tell others that dialogue is currently taken up
-	Global.dialogue_on = true
-	
-	# since we want the speed between characters to be constant,
-	# a simple iterator is probably better than a tweeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeen
-	# uses a timer for slowly displaying text, sets it once and lets it keep running
-	dialoguetext.get_node("Timer").start()
-	for i in text:
-		dialoguetext.visible_characters += 1
-		await dialoguetext.get_node("Timer").timeout
+func preload_map(map_path : String):
+	var new_map_packed = load(map_path)
+	var new_map = new_map_packed.instantiate()
+	add_child(new_map) # loads the resource separately and hopes it finishes for the main thread to catch
+	loaded_maps.append(new_map)
+	return new_map 
+
+func switch_map(map_node: Node):
+	# 2D scene must have already been loaded previously
+	# Map should have a list of adjacent maps that can be entered, keep those in memory
+	# Map should also have a $PlayerStart node that is Node2D determining position
+	# If not already loaded, load them in background, shouldn't impact gameplay
+	# because current map is already usable
+	for map in loaded_maps: # for all added maps, hide & pause them
+		map.visible = false
+		map.process_mode = Node.PROCESS_MODE_DISABLED
 		
-	dialoguetext.get_node("Timer").stop()
-	continuelabel.visible = true
+	map_node.visible = true
+	map_node.process_mode = Node.PROCESS_MODE_PAUSABLE
 	
-	await Global.advance_dialogue # wait for dialogue to advance before next
-	
-	# signals to other nodes that dialogue is done
-	$CanvasLayer/Dialogue.visible = false
-	Global.dialogue_on = false
+	assert("adjacent_maps" in map_node, "Map does not have an adjacent_maps list! 
+	Make one and fill it with adjacent rooms/in need rooms as .tscn filepaths!")
+	for map_path in map_node.adjacent_maps:
+		preload_map(map_path)
+		
+	current_map = map_node
 	
 func _ready() -> void:
-	Global.create_dialogue.connect(display_text)
+	Global.create_dialogue.connect($DialogueLayer/Dialogue.display_text)
+	start_map("res://scenes/maps/TestMap.tscn")
 	
-func _process(_delta) -> void:
-	$MeshInstance3D.rotation += Vector3(0.01, -0.01, -0.01)
-	
-func _input(event) -> void:
-	# "Why is it not unhandled_input? You have to consider the UI!" "I AM the UI."
-	if event.is_action("interact") and Global.dialogue_on:
-		# global so cutscenes can sync with dialogue advancing
-		Global.advance_dialogue.emit()
-		get_viewport().set_input_as_handled() # event.preventDefault();

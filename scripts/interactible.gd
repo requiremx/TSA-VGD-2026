@@ -53,7 +53,7 @@ extends Node2D
 ## Position of the tooltip relative to the origin of the interactible
 @export var tooltip_position : Vector2 = Vector2.ZERO:
 	set(new_pos):
-		tooltip.offset_transform_position = new_pos
+		$Tooltip.offset_transform_position = new_pos
 		tooltip_position = new_pos
 
 @export_group("")
@@ -66,7 +66,7 @@ extends Node2D
 		$AnimatedSprite2D.sprite_frames = new_anim_res
 		animation = new_anim_res
 
-var is_player_detected := true
+var is_player_detected := false
 
 # turn on tooltip, switch animation, toggle status
 # event driven for less lagggggggg
@@ -98,7 +98,7 @@ func _unhandled_key_input(event) -> void:
 				sprite.play("default")
 				
 		# regular functions
-		# callv used so that an array can be dropped in, but callv can't be deferred uuhhhhh
+		# callv used so that an array can be dropped in, but callv can
 		for method in method_name:
 			method_target.callv(method, method_args[method])
 			
