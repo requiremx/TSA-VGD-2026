@@ -30,7 +30,6 @@ func display_text(text):
 	# signals to other nodes that dialogue is done
 	visible = false
 	Global.dialogue_on = false
-	
 
 func _input(event) -> void:
 	# "Why is it not unhandled_input? You have to consider the UI!" "I AM the UI."

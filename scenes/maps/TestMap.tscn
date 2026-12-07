@@ -7,7 +7,10 @@
 [sub_resource type="GDScript" id="GDScript_sugp2"]
 script/source = "extends Node2D
 
-const adjacent_maps = []
+const adjacent_maps = [\"res://scenes/maps/reallyfatmap.tscn\"]
+
+func to_fat_map():
+	Global.switch_map.emit(\"res://scenes/maps/reallyfatmap.tscn\")
 "
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_s4ceb"]
@@ -39,8 +42,13 @@ position = Vector2(0, -326)
 detection_shape = SubResource("CircleShape2D_k1mih")
 collision_shape = SubResource("CircleShape2D_bfovk")
 interaction_command = "ui_space"
+dialogue = false
 dialogue_text = "krsi detaroo"
-method_target = NodePath(".")
+method_target = NodePath("..")
+method_name = Array[String](["to_fat_map"])
+method_args = Dictionary[String, Array]({
+"to_fat_map": []
+})
 tooltip_position = Vector2(0, -32)
 animation = ExtResource("3_u2n3t")
 

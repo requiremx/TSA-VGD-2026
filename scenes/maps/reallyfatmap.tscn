@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://du8au2paa0bj8"]
+
+[ext_resource type="ArrayMesh" uid="uid://df6fq3rtj0iqu" path="res://assets/bweh.obj" id="1_wofft"]
+[ext_resource type="Texture2D" uid="uid://c8d2k60a87bd8" path="res://assets/bweh.jpg" id="2_sni5l"]
+
+[sub_resource type="GDScript" id="GDScript_5c0fr"]
+script/source = "extends Node2D
+
+const adjacent_maps = []
+
+func _process(_delta):
+	$MeshInstance3D.rotation += Vector3(0.3, 0.3, 0.3)
+"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5c0fr"]
+shading_mode = 0
+albedo_texture = ExtResource("2_sni5l")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_5c0fr"]
+viewport_path = NodePath("SubViewport")
+
+[node name="reallyfatmap" type="Node2D" unique_id=1488978302]
+script = SubResource("GDScript_5c0fr")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1393774045]
+mesh = ExtResource("1_wofft")
+surface_material_override/0 = SubResource("StandardMaterial3D_5c0fr")
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=1098830022]
+size = Vector2i(640, 480)
+
+[node name="Camera3D" type="Camera3D" parent="SubViewport" unique_id=36704658]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1633925488]
+layer = -99
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer" unique_id=162027970]
+texture = SubResource("ViewportTexture_5c0fr")
+centered = false

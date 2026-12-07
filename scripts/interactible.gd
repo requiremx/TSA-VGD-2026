@@ -87,7 +87,7 @@ func _player_exited(_body: Node2D) -> void:
 func _unhandled_key_input(event) -> void:
 	# currently a separate dialogue handler
 	if event.is_action_pressed("interact") and is_player_detected:
-		if !Global.dialogue_on:
+		if !Global.dialogue_on and dialogue:
 			Global.create_dialogue.emit(dialogue_text)
 			# currently just a checker every time for now
 			if "active" in sprite.sprite_frames.get_animation_names():

@@ -11,3 +11,5 @@ signal create_dialogue(text)
 # when dialogue is used, player input is halted and other dialogue reqs are suppressed
 var dialogue_on = false
 signal advance_dialogue
+
+signal switch_map(map_path: String)
