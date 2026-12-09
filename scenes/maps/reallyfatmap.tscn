@@ -37,3 +37,5 @@ layer = -99
 [node name="Sprite2D" type="Sprite2D" parent="CanvasLayer" unique_id=162027970]
 texture = SubResource("ViewportTexture_5c0fr")
 centered = false
+
+[node name="PlayerStart" type="Node2D" parent="." unique_id=1864146907]

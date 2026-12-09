@@ -27,6 +27,7 @@ scale = Vector2(2, 2)
 
 [node name="Tooltip" type="Label" parent="." unique_id=459937452]
 visible = false
+z_index = 99
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0

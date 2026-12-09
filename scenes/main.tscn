@@ -8,6 +8,72 @@
 font_size = 12
 font_color = Color(1, 1, 1, 0.3882353)
 
+[sub_resource type="Animation" id="Animation_sugp2"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Polygon2D:color:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Polygon2D:color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_jyhfs"]
+resource_name = "fade_in"
+length = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Polygon2D:color:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.03, 0.19999999),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+[sub_resource type="Animation" id="Animation_tbgi4"]
+resource_name = "fade_out"
+length = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Polygon2D:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_tefeu"]
+_data = {
+&"RESET": SubResource("Animation_sugp2"),
+&"fade_in": SubResource("Animation_jyhfs"),
+&"fade_out": SubResource("Animation_tbgi4")
+}
+
 [node name="main" type="Control" unique_id=1838760345]
 layout_mode = 3
 anchors_preset = 15
@@ -69,7 +135,7 @@ theme_override_constants/margin_bottom = 15
 layout_mode = 2
 
 [node name="Timer" type="Timer" parent="DialogueLayer/Dialogue/MarginContainer/Panel/MarginContainer/RichTextLabel" unique_id=862053139]
-wait_time = 0.05
+wait_time = 0.025
 
 [node name="Label" type="Label" parent="DialogueLayer/Dialogue/MarginContainer/Panel/MarginContainer" unique_id=745962]
 layout_mode = 2
@@ -96,3 +162,12 @@ z_index = 1
 [node name="Panel" type="Panel" parent="PopupLayer/Popup" unique_id=881751500]
 visible = false
 layout_mode = 2
+
+[node name="Transition" type="CanvasLayer" parent="." unique_id=1634229511]
+
+[node name="Polygon2D" type="Polygon2D" parent="Transition" unique_id=1186280958]
+color = Color(0, 0, 0, 0)
+polygon = PackedVector2Array(0, 0, 320, -120, 640, 0, 640, 640, 320, 480, 0, 640)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Transition" unique_id=345434167]
+libraries/ = SubResource("AnimationLibrary_tefeu")
