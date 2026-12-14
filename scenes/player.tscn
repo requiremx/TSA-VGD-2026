@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://dckuppk8clmtg" path="res://assets/KRIS_WALK.png" id="2_g2els"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sus3h"]
-size = Vector2(14, 20)
+size = Vector2(12, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qhqgy"]
 atlas = ExtResource("2_g2els")
@@ -86,9 +86,11 @@ animations = [{
 }]
 
 [node name="Player" type="CharacterBody2D" unique_id=1492779186]
+collision_layer = 3
 script = ExtResource("1_6e84v")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1779566908]
+position = Vector2(-1, 0)
 shape = SubResource("RectangleShape2D_sus3h")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1528072427]
