@@ -4,7 +4,6 @@ var pending_maps : Array[String] = []
 var loaded_maps : Array[Node] = []
 var current_map : Node
 
-
 func preload_map(map_path : String):
 	ResourceLoader.load_threaded_request(map_path, "PackedScene")
 	pending_maps.append(map_path)
@@ -51,6 +50,7 @@ func _ready() -> void:
 	# connect signal bus
 	Global.create_dialogue.connect($DialogueLayer/Dialogue.display_text)
 	Global.switch_map.connect(switch_map)
+	Global.show_popup.connect($PopupLayer/Popup.show_popup)
 	
 	preload_map("res://scenes/maps/demomap.tscn")
 	switch_map("res://scenes/maps/demomap.tscn")

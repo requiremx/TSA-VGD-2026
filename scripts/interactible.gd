@@ -40,9 +40,13 @@ extends Node2D
 @export_multiline var dialogue_text : String = "Wow, an object!"
 
 @export_group("Called methods")
-@export var method_target : Node = self
-@export var method_name : Array[String] = []
-@export var method_args : Dictionary[String, Array]
+## The target of the method called. If more than 1 method is called, 
+## please call a method in the map root node's builtin script. 
+@export var method_target : Node
+## The string name of the method being called
+@export var method_name : String = ""
+## The arguments of the function, in an Array
+@export var method_args : Array
 
 @export_group("Tooltip")
 ## The tooltip that appears when the player enters the activation area, providing a button hint. 
@@ -99,8 +103,7 @@ func _unhandled_key_input(event) -> void:
 				
 		# regular functions
 		# callv used so that an array can be dropped in, but callv can
-		for method in method_name:
-			method_target.callv(method, method_args[method])
+		method_target.callv(method_name, method_args)
 			
 func _ready():
 	# make sure it's correct

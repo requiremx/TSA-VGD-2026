@@ -7,12 +7,9 @@
 [ext_resource type="Texture2D" uid="uid://daodvvcqjlknm" path="res://assets/thatsureisadoor.png" id="5_3co31"]
 
 [sub_resource type="GDScript" id="GDScript_w16d7"]
-script/source = "extends Node2D
+script/source = "extends Map
 
 const adjacent_maps = [\"res://scenes/maps/reallyfatmap.tscn\"]
-
-func switch_to_adj():
-	Global.switch_map.emit(\"res://scenes/maps/reallyfatmap.tscn\")
 
 func destroy_wall():
 	$Interactible3.queue_free()
@@ -103,28 +100,29 @@ position = Vector2(-13, 16)
 position = Vector2(431, -282)
 detection_shape = SubResource("CircleShape2D_qllh1")
 collision_shape = SubResource("CircleShape2D_5c0fr")
+dialogue = false
 dialogue_text = "nice computer we got here
 "
-method_target = NodePath(".")
+method_target = NodePath("..")
+method_name = "show_popup"
+method_args = [NodePath("dumbpaneltest")]
 tooltip_position = Vector2(0, -20)
 animation = ExtResource("3_3co31")
 
-[node name="Interactible2" parent="." unique_id=925065555 node_paths=PackedStringArray("method_target") instance=ExtResource("2_qlfqe")]
+[node name="Interactible2" parent="." unique_id=925065555 instance=ExtResource("2_qlfqe")]
 position = Vector2(845, 404)
 detection_shape = SubResource("CircleShape2D_4hqjm")
 collision_shape = SubResource("CircleShape2D_qmfnj")
 dialogue_text = "nothing important here
 "
-method_target = NodePath(".")
 tooltip_position = Vector2(0, -20)
 animation = ExtResource("3_3co31")
 
-[node name="Interactible3" parent="." unique_id=1939272264 node_paths=PackedStringArray("method_target") instance=ExtResource("2_qlfqe")]
+[node name="Interactible3" parent="." unique_id=1939272264 instance=ExtResource("2_qlfqe")]
 position = Vector2(1680, 720)
 detection_shape = SubResource("RectangleShape2D_yxih0")
 collision_shape = SubResource("RectangleShape2D_skxci")
 dialogue_text = "Looks like a door and definitely not a regular wall. Maybe something opens it?"
-method_target = NodePath(".")
 tooltip_position = Vector2(0, -20)
 animation = SubResource("SpriteFrames_sc48m")
 
@@ -134,10 +132,7 @@ detection_shape = SubResource("CircleShape2D_pueoq")
 collision_shape = SubResource("CircleShape2D_45scb")
 dialogue_text = "Something nearby explodes into a million tiny little pieces. "
 method_target = NodePath("..")
-method_name = Array[String](["destroy_wall"])
-method_args = Dictionary[String, Array]({
-"destroy_wall": []
-})
+method_name = "destroy_wall"
 tooltip_position = Vector2(0, -20)
 animation = ExtResource("3_3co31")
 
@@ -147,8 +142,29 @@ detection_shape = SubResource("CircleShape2D_3co31")
 collision_enabled = false
 dialogue = false
 method_target = NodePath("..")
-method_name = Array[String](["switch_to_adj"])
-method_args = Dictionary[String, Array]({
-"switch_to_adj": []
-})
+method_name = "switch_to_map"
+method_args = ["res://scenes/maps/reallyfatmap.tscn"]
 animation = SubResource("SpriteFrames_qlfqe")
+
+[node name="dumbpaneltest" type="Control" parent="." unique_id=2124400033]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="dumbpaneltest" unique_id=1317036920]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="dumbpaneltest/Panel" unique_id=164676245]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "nice terminal we got here"

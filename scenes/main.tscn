@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c5kqg77ldo4xr" path="res://scripts/main.gd" id="1_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://c6cl33ywhna6r" path="res://scenes/player.tscn" id="1_o5qli"]
+[ext_resource type="Script" uid="uid://c37hga0ieajw5" path="res://scripts/popup.gd" id="4_jyhfs"]
 [ext_resource type="Script" uid="uid://dqglsdj53vs2a" path="res://scripts/dialogue.gd" id="6_tipki"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_tefeu"]
@@ -148,11 +149,13 @@ horizontal_alignment = 2
 [node name="PopupLayer" type="CanvasLayer" parent="." unique_id=1909584653]
 
 [node name="Popup" type="MarginContainer" parent="PopupLayer" unique_id=1725377015]
+visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("4_jyhfs")
 
 [node name="Sprite2D" type="Sprite2D" parent="PopupLayer/Popup" unique_id=91376097]
 z_index = 1
